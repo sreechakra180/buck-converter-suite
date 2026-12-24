@@ -1,0 +1,6 @@
+[
+  {"name": "tests", "env": "docker:ece-analog", "cmd": "python3 -m pytest -q -rP -p no:cacheprovider tests"},
+  {"name": "sweeps_and_figures", "env": "docker:ece-analog", "cmd": "python3 src/report.py"},
+  {"name": "bench_measurement", "env": "none", "cmd": "", "label": "PENDING_EXTERNAL_TOOL",
+   "why": "no converter was built; switching-overlap, gate and Coss losses are estimates until measured"}
+]

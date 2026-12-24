@@ -1,0 +1,74 @@
+{
+ "steady_state": {
+  "exact": {
+   "duty": 0.3004,
+   "di": 1.04,
+   "dv": 0.003386,
+   "loss": 0.3773
+  },
+  "ngspice": {
+   "vavg": 3.3,
+   "di": 1.04,
+   "dv": 0.003387,
+   "loss": 0.3775
+  },
+  "formula": {
+   "di": 1.018,
+   "dv_c": 0.002892,
+   "dv_esr": 0.002036
+  }
+ },
+ "loss_budget_w": {
+  "conduction_fets": 0.1738,
+  "conduction_inductor": 0.1363,
+  "esr": 0.0001727,
+  "dead_time": 0.06958,
+  "switching_overlap": 0.09,
+  "coss": 0.0144,
+  "gate": 0.05
+ },
+ "efficiency_full_load": 0.949,
+ "efficiency_all_formula": 0.9488,
+ "loop": {
+  "crossover_khz": 49.94,
+  "phase_margin_deg": 62.47,
+  "network": {
+   "r1": 10000.0,
+   "r2": 6324.0,
+   "c1": 6.431e-09,
+   "c2": 5.073e-11,
+   "r3": 390.3,
+   "c3": 1.631e-09
+  }
+ },
+ "load_step_mv": {
+  "1A_to_3A": {
+   "exact_dip": 58.97,
+   "ngspice_dip": 59.21,
+   "exact_peak": 6.668,
+   "ngspice_peak": 6.997,
+   "settle_1pct_us": 14.0
+  },
+  "3A_to_1A": {
+   "exact_dip": 7.421,
+   "ngspice_dip": 8.222,
+   "exact_peak": 59.74,
+   "ngspice_peak": 59.62,
+   "settle_1pct_us": 12.0
+  }
+ },
+ "best_frequency": {
+  "0.3": {
+   "fsw_mhz": 0.2,
+   "efficiency": 0.9409
+  },
+  "1.0": {
+   "fsw_mhz": 0.2,
+   "efficiency": 0.9699
+  },
+  "3.0": {
+   "fsw_mhz": 0.15,
+   "efficiency": 0.9602
+  }
+ }
+}

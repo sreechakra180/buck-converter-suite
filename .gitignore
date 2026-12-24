@@ -1,0 +1,18 @@
+.venv/
+.venv-*/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+build/
+obj_dir/
+sim_build/
+*.vcd
+*.fst
+*.vvp
+*.exe
+*.pdb
+*.o
+*.raw
+# SymbiYosys work directories
+formal/*/
+third_party/
