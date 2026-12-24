@@ -32,7 +32,7 @@ def run(folder, check):
         ok, out = p.returncode == 0, p.stdout
     except (OSError, subprocess.TimeoutExpired) as e:
         ok, out = False, repr(e)
-    log = folder / "build/logs"; log.mkdir(parents=True, exist_ok=True)
+    log = folder / "build/logs"
     (log / f"{check['name']}.log").write_text(out, encoding="utf-8")
     last = next((l for l in reversed(out.splitlines()) if l.strip()), "")
     return folder.name, check, check.get("label", "PASSED_LOCAL") if ok else "FAILED", time.time() - t, last
@@ -45,6 +45,7 @@ def main():
     a = ap.parse_args()
     work = [(ROOT, c) for c in json.loads((ROOT / "checks.json").read_text()) if not a.only or c["name"] in a.only]
     t0 = time.time()
+    (ROOT / "build/logs").mkdir(parents=True, exist_ok=True)  # before any container: on Linux they run as root and would own build/
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         futs = [ex.submit(run, f, c) for f, c in work]
         for fu in cf.as_completed(futs):
